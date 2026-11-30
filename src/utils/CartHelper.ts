@@ -35,8 +35,8 @@ export const handleAddToCartGlobal = async (
     prod: Product,
     quantity: number,
     isUser: boolean,
-    navigate: (path: string) => void,
-    redirect: boolean = false
+    _navigate: (path: string) => void,
+    _redirect: boolean = false
 ) => {
     if (isUser) {
         try {

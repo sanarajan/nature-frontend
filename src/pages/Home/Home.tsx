@@ -119,9 +119,9 @@ const Home: React.FC = () => {
                     const fetchedCategories = catRes.data.data || [];
                     setCategories(fetchedCategories);
 
-                    const faceCategory = fetchedCategories.find((c: any) => 
+                    const faceCategory = fetchedCategories.find((c: any) =>
                         c.categoryName && /face\s*care/i.test(c.categoryName)
-                    ) || fetchedCategories.find((c: any) => 
+                    ) || fetchedCategories.find((c: any) =>
                         c.categoryName && /skin\s*care/i.test(c.categoryName)
                     );
 
@@ -139,7 +139,7 @@ const Home: React.FC = () => {
                         }
                     }
 
-                    const hairCategory = fetchedCategories.find((c: any) => 
+                    const hairCategory = fetchedCategories.find((c: any) =>
                         c.categoryName && /hair\s*care/i.test(c.categoryName)
                     );
 
@@ -147,7 +147,7 @@ const Home: React.FC = () => {
                         setHairCategoryId(hairCategory._id);
                         try {
                             const hairRes = await userApiClient.get('/user/products', {
-                                params: { 
+                                params: {
                                     categoryId: hairCategory._id,
                                     sort: 'newest',
                                     limit: 20
@@ -169,16 +169,16 @@ const Home: React.FC = () => {
                 }
                 if (hierarchyRes.data.success) {
                     const hierarchy = hierarchyRes.data.data || [];
-                    const faceCat = hierarchy.find((c: any) => 
+                    const faceCat = hierarchy.find((c: any) =>
                         c.categoryName && /face\s*care/i.test(c.categoryName)
-                    ) || hierarchy.find((c: any) => 
+                    ) || hierarchy.find((c: any) =>
                         c.categoryName && /skin\s*care/i.test(c.categoryName)
                     );
 
                     if (faceCat) {
-                        const faceSerumSub = faceCat.subcategories?.find((s: any) => 
+                        const faceSerumSub = faceCat.subcategories?.find((s: any) =>
                             s.subcategoryName && /face\s*serum/i.test(s.subcategoryName)
-                        ) || faceCat.subcategories?.find((s: any) => 
+                        ) || faceCat.subcategories?.find((s: any) =>
                             s.subcategoryName && /serum/i.test(s.subcategoryName)
                         );
 
@@ -186,9 +186,9 @@ const Home: React.FC = () => {
                             setSimilarProfileFilter({ categoryId: faceCat._id, subcategoryId: faceSerumSub._id });
                             try {
                                 const serumRes = await userApiClient.get('/user/products', {
-                                    params: { 
+                                    params: {
                                         categoryId: faceCat._id,
-                                        subcategoryId: faceSerumSub._id 
+                                        subcategoryId: faceSerumSub._id
                                     }
                                 });
                                 if (serumRes.data.success) {
@@ -447,7 +447,7 @@ const Home: React.FC = () => {
             if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
                 return trimmed;
             }
-        } catch {}
+        } catch { }
         return '#';
     };
 
@@ -463,7 +463,7 @@ const Home: React.FC = () => {
             if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
                 return trimmed;
             }
-        } catch {}
+        } catch { }
         return null;
     };
 
@@ -591,7 +591,7 @@ const Home: React.FC = () => {
                                         }}
                                         className="banner-products-swiper"
                                     >
-                                       {featuredProducts.map((prod, idx) => (
+                                        {featuredProducts.map((prod, idx) => (
                                             <SwiperSlide key={prod._id || idx}>
                                                 <div
                                                     className="product-card"
@@ -647,7 +647,7 @@ const Home: React.FC = () => {
                                     <div className="img-preview wow slideInRight" data-wow-delay="0.1s" data-wow-duration="1.5s">
                                         <img src={bannerMedia1} alt="banner-media" />
                                     </div>
-                                    <a className="animation-btn popup-youtube"  target="_blank" href="https://www.youtube.com/@Naturalayam">
+                                    <a className="animation-btn popup-youtube" target="_blank" href="https://www.youtube.com/@Naturalayam">
                                         <div className="text-row word-rotate-box c-black bg-blur">
                                             {"EXPLORE MORE COLLECTION ".split('').map((char, i, arr) => (
                                                 <span
@@ -697,15 +697,15 @@ const Home: React.FC = () => {
                             <h2 className="title">Nature's Finest Offerings</h2>
                         </div>
                     </div>
-                    <div className="row product-style1">                        
-                            {categories.filter((category) => category.productCount > 0).slice(0, 4).map((cat, idx) => (
+                    <div className="row product-style1">
+                        {categories.filter((category) => category.productCount > 0).slice(0, 4).map((cat, idx) => (
                             <div key={cat._id} className="col-4 col-sm-4 col-md-4 col-lg-3 mb-3">
                                 <Link to={`/shop?category=${cat._id}`}>
                                     <div className="image-box style-1">
                                         <div className="dz-media wow flipInX animated" data-wow-delay={`${0.8 + idx * 0.2}s`} data-wow-duration="2s">
-                                            <img 
-                                                src={cat.imageUrl || getCategoryImage(cat.categoryName)} 
-                                                alt={cat.categoryName || ""} 
+                                            <img
+                                                src={cat.imageUrl || getCategoryImage(cat.categoryName)}
+                                                alt={cat.categoryName || ""}
                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                     e.currentTarget.src = getCategoryImage(cat.categoryName);
                                                 }}
@@ -731,7 +731,7 @@ const Home: React.FC = () => {
             {/* Explore More Collection Banner */}
             <div className="content-inner-1 banner-bg-media bg-parallax"
                 style={{ background: `url(${bannerBg1}), lightgray 50%`, backgroundPosition: 'center', backgroundAttachment: 'fixed', backgroundSize: 'cover' }}>
-                <a className="animation-btn popup-youtube"  target="_blank" href="https://www.youtube.com/@Naturalayam">
+                <a className="animation-btn popup-youtube" target="_blank" href="https://www.youtube.com/@Naturalayam">
                     <div className="text-row word-rotate-box c-black bg-blur">
                         {"EXPLORE MORE COLLECTION ".split('').map((char, i, arr) => (
                             <span
@@ -826,9 +826,9 @@ const Home: React.FC = () => {
                                                 <SwiperSlide key={prod._id || idx}>
                                                     <div className="about-box">
                                                         <div className="about-img">
-                                                            <img 
-                                                                src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg} 
-                                                                alt={prod.productName || ""} 
+                                                            <img
+                                                                src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg}
+                                                                alt={prod.productName || ""}
                                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                     e.currentTarget.src = fallbackImg;
                                                                 }}
@@ -952,7 +952,7 @@ const Home: React.FC = () => {
                                         <div className="dz-media media-overlay">
                                             <img src={prod.images && prod.images.length > 0 ? prod.images[0] : product1} alt="image" />
                                             <div className="shop-meta">
-                                                <button 
+                                                <button
                                                     onClick={(e) => { e.preventDefault(); setQuickViewProduct(prod); }}
                                                     className="btn btn-secondary btn-icon"
                                                 >
@@ -1061,8 +1061,8 @@ const Home: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="col-lg-4 col-md-3 col-sm-12 text-md-end wow fadeInUp" data-wow-delay="0.6s">
-                                    <Link 
-                                        to={`/shop?category=${similarProfileFilter.categoryId}&subcategory=${similarProfileFilter.subcategoryId}`} 
+                                    <Link
+                                        to={`/shop?category=${similarProfileFilter.categoryId}&subcategory=${similarProfileFilter.subcategoryId}`}
                                         className="animation-btn style-2 d-md-block d-none ms-md-auto p-0 mb-3"
                                     >
                                         <div className="text-row word-rotate-box c-black">
@@ -1093,21 +1093,21 @@ const Home: React.FC = () => {
                                 {similarProfileProducts && similarProfileProducts.length > 0 ? (
                                     similarProfileProducts.map((prod: any, idx: number) => {
                                         const fallbackImg = idx === 0 ? cosmeticMed1 : idx === 1 ? cosmeticMed2 : cosmeticMed3;
-                                        const discountLabel = prod.appliedOffer 
-                                            ? (prod.appliedOffer.discountType === 'percentage' 
-                                                ? `${prod.appliedOffer.discountValue}% Off` 
+                                        const discountLabel = prod.appliedOffer
+                                            ? (prod.appliedOffer.discountType === 'percentage'
+                                                ? `${prod.appliedOffer.discountValue}% Off`
                                                 : `₹${prod.appliedOffer.discountValue} Off`)
-                                            : (prod.offerPrice && prod.offerPrice < prod.price 
-                                                ? `${Math.round(((prod.price - prod.offerPrice) / prod.price) * 100)}% Off` 
+                                            : (prod.offerPrice && prod.offerPrice < prod.price
+                                                ? `${Math.round(((prod.price - prod.offerPrice) / prod.price) * 100)}% Off`
                                                 : null);
 
                                         return (
                                             <div key={prod._id || idx} className="col-lg-4 col-md-4 col-sm-6 m-b30">
                                                 <div className="shop-card style-2 wow fadeInUp" data-wow-delay={`${1.2 + idx * 0.2}s`}>
                                                     <div className="dz-media">
-                                                        <img 
-                                                            src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg} 
-                                                            alt={prod.productName || "image"} 
+                                                        <img
+                                                            src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg}
+                                                            alt={prod.productName || "image"}
                                                             onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                 e.currentTarget.src = fallbackImg;
                                                             }}
@@ -1194,14 +1194,14 @@ const Home: React.FC = () => {
                                         const comboImg = combo.imageUrl || combo.products?.[0]?.productId?.images?.[0] || product4;
                                         const comboTitle = combo.offerName || combo.name || combo.title || 'Combo Offer';
                                         const comboUrl = `/combo-offers/${combo.slug || combo._id || ''}`;
-                                        
+
                                         return (
                                             <div key={combo._id || idx} className="col-lg-6 col-md-6 col-sm-6">
                                                 <div className="shop-card style-3 wow fadeInUp" data-wow-delay={`${0.2 + idx * 0.1}s`}>
                                                     <div className="dz-media">
                                                         <Link to={comboUrl}>
-                                                            <img 
-                                                                src={comboImg} 
+                                                            <img
+                                                                src={comboImg}
                                                                 alt={comboTitle}
                                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                     e.currentTarget.src = product4;
@@ -1227,7 +1227,7 @@ const Home: React.FC = () => {
                                                     </div>
                                                     {comboDetails.badgeText && (
                                                         <span className="sale-badge">
-                                                            {comboDetails.badgeText}<br />{comboDetails.badgeSuffix} 
+                                                            {comboDetails.badgeText}<br />{comboDetails.badgeSuffix}
                                                             <img src={starPng} alt="" />
                                                         </span>
                                                     )}
@@ -1294,9 +1294,9 @@ const Home: React.FC = () => {
                                                 <div className="shop-card style-4">
                                                     <div className="dz-media">
                                                         <Link to={`/product/${hairCareProducts[0]._id}`} style={{ display: 'block', height: '100%', width: '100%' }}>
-                                                            <img 
-                                                                src={hairCareProducts[0].images && hairCareProducts[0].images.length > 0 ? hairCareProducts[0].images[0] : cosmeticMed4} 
-                                                                alt={hairCareProducts[0].productName || "image"} 
+                                                            <img
+                                                                src={hairCareProducts[0].images && hairCareProducts[0].images.length > 0 ? hairCareProducts[0].images[0] : cosmeticMed4}
+                                                                alt={hairCareProducts[0].productName || "image"}
                                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                     e.currentTarget.src = cosmeticMed4;
                                                                 }}
@@ -1319,9 +1319,9 @@ const Home: React.FC = () => {
                                                 <div className="shop-card style-4">
                                                     <div className="dz-media">
                                                         <Link to={`/product/${hairCareProducts[1]._id}`} style={{ display: 'block', height: '100%', width: '100%' }}>
-                                                            <img 
-                                                                src={hairCareProducts[1].images && hairCareProducts[1].images.length > 0 ? hairCareProducts[1].images[0] : cosmeticMed4} 
-                                                                alt={hairCareProducts[1].productName || "image"} 
+                                                            <img
+                                                                src={hairCareProducts[1].images && hairCareProducts[1].images.length > 0 ? hairCareProducts[1].images[0] : cosmeticMed4}
+                                                                alt={hairCareProducts[1].productName || "image"}
                                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                     e.currentTarget.src = cosmeticMed4;
                                                                 }}
@@ -1344,9 +1344,9 @@ const Home: React.FC = () => {
                                                 <div className="shop-card style-4">
                                                     <div className="dz-media">
                                                         <Link to={`/product/${hairCareProducts[2]._id}`} style={{ display: 'block', height: '100%', width: '100%' }}>
-                                                            <img 
-                                                                src={hairCareProducts[2].images && hairCareProducts[2].images.length > 0 ? hairCareProducts[2].images[0] : cosmeticMed4} 
-                                                                alt={hairCareProducts[2].productName || "image"} 
+                                                            <img
+                                                                src={hairCareProducts[2].images && hairCareProducts[2].images.length > 0 ? hairCareProducts[2].images[0] : cosmeticMed4}
+                                                                alt={hairCareProducts[2].productName || "image"}
                                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                     e.currentTarget.src = cosmeticMed4;
                                                                 }}
@@ -1411,9 +1411,9 @@ const Home: React.FC = () => {
                                                     <div className="shop-card style-4">
                                                         <div className="dz-media">
                                                             <Link to={`/product/${prod._id}`} style={{ display: 'block', height: '100%', width: '100%' }}>
-                                                                <img 
-                                                                    src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg} 
-                                                                    alt={prod.productName || "image"} 
+                                                                <img
+                                                                    src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg}
+                                                                    alt={prod.productName || "image"}
                                                                     onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                         e.currentTarget.src = fallbackImg;
                                                                     }}
@@ -1485,9 +1485,9 @@ const Home: React.FC = () => {
                                         <div className="shop-card style-6 wow fadeInUp" data-wow-delay={`${0.4 + idx * 0.2}s`}>
                                             <div className="dz-media">
                                                 <Link to={`/product/${prod._id}`}>
-                                                    <img 
-                                                        src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg} 
-                                                        alt={prod.productName || "image"} 
+                                                    <img
+                                                        src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg}
+                                                        alt={prod.productName || "image"}
                                                         onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                             e.currentTarget.src = fallbackImg;
                                                         }}
@@ -1617,12 +1617,12 @@ const Home: React.FC = () => {
                         >
                             {featuredNowProducts.map((prod: any, idx: number) => {
                                 const fallbackImg = idx % 4 === 0 ? cosmeticMed1 : idx % 4 === 1 ? cosmeticMed2 : idx % 4 === 2 ? cosmeticMed3 : cosmeticMed4;
-                                const discountLabel = prod.appliedOffer 
-                                    ? (prod.appliedOffer.discountType === 'percentage' 
-                                        ? `${prod.appliedOffer.discountValue}% Off` 
+                                const discountLabel = prod.appliedOffer
+                                    ? (prod.appliedOffer.discountType === 'percentage'
+                                        ? `${prod.appliedOffer.discountValue}% Off`
                                         : `₹${prod.appliedOffer.discountValue} Off`)
-                                    : (prod.offerPrice && prod.offerPrice < prod.price 
-                                        ? `${Math.round(((prod.price - prod.offerPrice) / prod.price) * 100)}% Off` 
+                                    : (prod.offerPrice && prod.offerPrice < prod.price
+                                        ? `${Math.round(((prod.price - prod.offerPrice) / prod.price) * 100)}% Off`
                                         : null);
 
                                 return (
@@ -1630,9 +1630,9 @@ const Home: React.FC = () => {
                                         <div className="shop-card style-5 wow fadeInUp" data-wow-delay={`${0.4 + (idx % 4) * 0.2}s`}>
                                             <div className="dz-media">
                                                 <Link to="/shop">
-                                                    <img 
-                                                        src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg} 
-                                                        alt={prod.productName || "Featured product"} 
+                                                    <img
+                                                        src={prod.images && prod.images.length > 0 ? prod.images[0] : fallbackImg}
+                                                        alt={prod.productName || "Featured product"}
                                                         onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                             e.currentTarget.src = fallbackImg;
                                                         }}
@@ -1700,14 +1700,14 @@ const Home: React.FC = () => {
                                         const comboImg = combo.imageUrl || combo.products?.[0]?.productId?.images?.[0] || product4;
                                         const comboTitle = combo.offerName || combo.name || combo.title || 'Combo Offer';
                                         const comboUrl = `/combo-offers/${combo.slug || combo._id || ''}`;
-                                        
+
                                         return (
                                             <div key={combo._id || idx} className="col-lg-6 col-md-6 col-sm-6">
                                                 <div className="shop-card style-3 wow fadeInUp" data-wow-delay={`${0.2 + idx * 0.1}s`}>
                                                     <div className="dz-media">
                                                         <Link to={comboUrl}>
-                                                            <img 
-                                                                src={comboImg} 
+                                                            <img
+                                                                src={comboImg}
                                                                 alt={comboTitle}
                                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                                     e.currentTarget.src = product4;
@@ -1733,7 +1733,7 @@ const Home: React.FC = () => {
                                                     </div>
                                                     {comboDetails.badgeText && (
                                                         <span className="sale-badge">
-                                                            {comboDetails.badgeText}<br />{comboDetails.badgeSuffix} 
+                                                            {comboDetails.badgeText}<br />{comboDetails.badgeSuffix}
                                                             <img src={starPng} alt="" />
                                                         </span>
                                                     )}
@@ -1800,10 +1800,10 @@ const Home: React.FC = () => {
                                         >
                                             <div className="company-box style-1 wow fadeInUp" data-wow-delay={`${0.2 * ((idx % 4) + 1)}s`}>
                                                 <div className="dz-media">
-                                                    <img 
-                                                        src={sponsor.imageUrl || fallbackImg} 
-                                                        alt={sponsor.companyName || "image"} 
-                                                        className="company-img" 
+                                                    <img
+                                                        src={sponsor.imageUrl || fallbackImg}
+                                                        alt={sponsor.companyName || "image"}
+                                                        className="company-img"
                                                         onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                             e.currentTarget.src = fallbackImg;
                                                         }}
@@ -1864,9 +1864,9 @@ const Home: React.FC = () => {
                                 <SwiperSlide key={post._id || idx}>
                                     <div className="blog-card wow fadeInUp" data-wow-delay={`${0.1 + (idx % 5) * 0.2}s`}>
                                         <div className="blog-media">
-                                            <img 
-                                                src={post.imageUrl || fallbackImg} 
-                                                alt={post.title || "Cosmetic News"} 
+                                            <img
+                                                src={post.imageUrl || fallbackImg}
+                                                alt={post.title || "Cosmetic News"}
                                                 onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                                                     e.currentTarget.src = fallbackImg;
                                                 }}
@@ -1876,19 +1876,19 @@ const Home: React.FC = () => {
                                         <div className="blog-info">
                                             <h4 className="blog-title mb-0">
                                                 {isExternal ? (
-                                                    <a 
-                                                        href={safeUrl!} 
-                                                        target="_blank" 
-                                                        rel="noopener noreferrer" 
-                                                        className="title-link multi-hvr" 
+                                                    <a
+                                                        href={safeUrl!}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="title-link multi-hvr"
                                                         title={post.summary || post.title}
                                                     >
                                                         {post.title}
                                                     </a>
                                                 ) : (
-                                                    <Link 
-                                                        to="/shop" 
-                                                        className="title-link multi-hvr" 
+                                                    <Link
+                                                        to="/shop"
+                                                        className="title-link multi-hvr"
                                                         title={post.summary || post.title}
                                                     >
                                                         {post.title}
@@ -1946,7 +1946,7 @@ const Home: React.FC = () => {
             {/* Instagram Feed */}
             <div className="content-inner py-0 overlay-white-middle">
                 <div className="container-fluid px-0">
-                    <a href="https://www.instagram.com/naturalayam/reels/"  target="_blank" className="instagram-link">
+                    <a href="https://www.instagram.com/naturalayam/reels/" target="_blank" className="instagram-link">
                         <div className="follow-link bg-white wow bounceIn" data-wow-delay="0.1s">
                             <div className="follow-link-content">
                                 <h4 className="title">On the Instagram</h4>
@@ -1969,9 +1969,9 @@ const Home: React.FC = () => {
             </div>
 
             {/* Quick View Modal Container */}
-            <QuickViewModal 
-                product={quickViewProduct} 
-                onClose={() => setQuickViewProduct(null)} 
+            <QuickViewModal
+                product={quickViewProduct}
+                onClose={() => setQuickViewProduct(null)}
             />
         </>
     );

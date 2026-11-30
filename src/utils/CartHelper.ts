@@ -86,9 +86,9 @@ export const handleAddToCartGlobal = async (
         window.dispatchEvent(new Event('cart-updated'));
     }
 
-    if (redirect) {
-        navigate('/shop-cart');
-    }
+    // if (redirect) {
+    //     navigate('/shop-cart');
+    // }
 };
 
 /**

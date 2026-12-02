@@ -299,7 +299,7 @@ const isCartEmpty = finalItems.length === 0;
                     <div className="row">
                         <div className="col-lg-9">
                             <div className="table-responsive pe-2">
-                                <table className="table check-tbl style-2 table-sm" style={{
+                                <table className="table check-tbl style-2 table-sm cart-table" style={{
                                     borderCollapse: 'separate',
                                     borderSpacing: '0 5px',
                                     tableLayout: 'fixed',   // IMPORTANT
